@@ -1,0 +1,36 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+# Sample dataset
+data = {
+    "Glucose":[120,85,150,90,130,95,160,80],
+    "BMI":[30,25,35,28,32,27,38,24],
+    "Age":[45,30,50,28,40,35,55,25],
+    "Outcome":[1,0,1,0,1,0,1,0]
+}
+
+df = pd.DataFrame(data)
+
+# Features and target
+X = df[["Glucose","BMI","Age"]]
+y = df["Outcome"]
+
+# Train Test Split
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2)
+
+# Train Model
+model = LogisticRegression()
+model.fit(X_train,y_train)
+
+# User Input
+glucose = float(input("Enter Glucose Level: "))
+bmi = float(input("Enter BMI: "))
+age = int(input("Enter Age: "))
+
+prediction = model.predict([[glucose,bmi,age]])
+
+if prediction[0] == 1:
+    print("⚠️ High chance of Diabetes")
+else:
+    print("✅ No Diabetes detected")
